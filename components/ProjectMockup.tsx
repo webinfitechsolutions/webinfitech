@@ -74,7 +74,7 @@ export default function ProjectMockup({
 
   return (
     <div
-      className="relative flex h-[200px] flex-col justify-between overflow-hidden p-6 text-white"
+      className="relative flex h-[190px] flex-col justify-between overflow-hidden p-5 text-white sm:h-[205px] sm:p-6"
       style={{ background: meta.gradient }}
     >
       {/* Subtle geometric background rings — clean, crisp, non-cluttered */}

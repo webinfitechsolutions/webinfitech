@@ -47,14 +47,14 @@ export default function ContactPage() {
                   >
                     <Icon size={18} aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
                       {label}
                     </p>
                     {href ? (
                       <a
                         href={href}
-                        className="text-sm font-semibold text-ink transition-colors hover:text-brand-teal-dark"
+                        className="break-all text-sm font-semibold text-ink transition-colors hover:text-brand-teal-dark sm:break-normal"
                       >
                         {value}
                       </a>
