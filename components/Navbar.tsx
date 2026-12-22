@@ -24,7 +24,7 @@ export default function Navbar() {
     setOpen(false);
   }, [pathname]);
 
-  // Close automatically when viewport grows to desktop (prevents stuck scroll lock)
+  // Auto-close when resizing to desktop
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
     const onChange = (e: MediaQueryListEvent) => {
@@ -44,15 +44,19 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  // Lock page scroll while mobile drawer is open, always restore on close/unmount
+  // Lock vertical scroll cleanly on <html> without breaking overflow-x: clip
   useEffect(() => {
+    const html = document.documentElement;
     if (open) {
-      document.body.style.overflow = "hidden";
+      html.style.overflowY = "hidden";
+      document.body.style.overflowY = "hidden";
     } else {
-      document.body.style.overflow = "";
+      html.style.overflowY = "";
+      document.body.style.overflowY = "";
     }
     return () => {
-      document.body.style.overflow = "";
+      html.style.overflowY = "";
+      document.body.style.overflowY = "";
     };
   }, [open]);
 
@@ -60,17 +64,18 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Fixed header always stays pinned cleanly at viewport top at any scroll offset */}
       <header
-        className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
+        className={`fixed left-0 right-0 top-0 z-50 h-[74px] border-b transition-colors duration-200 ${
           open
             ? "border-slate-200 bg-white"
             : scrolled
-            ? "border-slate-200 bg-white/95 shadow-[0_2px_16px_-6px_rgba(15,23,42,0.08)] backdrop-blur-md"
+            ? "border-slate-200 bg-white/95 shadow-[0_2px_16px_-6px_rgba(15,23,42,0.1)] backdrop-blur-md"
             : "border-slate-100 bg-white"
         }`}
       >
         <nav
-          className="container-x flex h-[74px] items-center justify-between gap-4"
+          className="container-x flex h-full items-center justify-between gap-4"
           aria-label="Primary"
         >
           <Link
@@ -122,7 +127,7 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="relative z-50 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-ink transition-colors hover:border-brand-teal hover:text-brand-teal-dark md:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-ink transition-colors hover:border-brand-teal hover:text-brand-teal-dark md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -131,12 +136,26 @@ export default function Navbar() {
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </nav>
+      </header>
 
-        {/* Smooth overlay mobile menu (never shifts page layout or clips in landscape) */}
-        {open && (
+      {/* Layout spacer matching fixed header height so content never slides underneath */}
+      <div className="h-[74px] w-full shrink-0" aria-hidden="true" />
+
+      {/* Mobile menu & backdrop live OUTSIDE <header> so backdrop-blur never traps fixed positioning */}
+      {open && (
+        <div className="fixed inset-x-0 bottom-0 top-[74px] z-50 md:hidden">
+          <div
+            aria-hidden="true"
+            onClick={closeMenu}
+            className="absolute inset-0 bg-ink/45 backdrop-blur-[2px]"
+          />
+
           <div
             id="mobile-menu"
-            className="absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-74px)] overflow-y-auto border-b border-slate-200 bg-white shadow-float md:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation menu"
+            className="relative z-10 max-h-full overflow-y-auto overscroll-contain border-b border-slate-200 bg-white shadow-float"
           >
             <div className="container-x py-4 pb-6">
               <ul className="divide-y divide-slate-100">
@@ -179,16 +198,7 @@ export default function Navbar() {
               </div>
             </div>
           </div>
-        )}
-      </header>
-
-      {/* Full-viewport backdrop sits OUTSIDE <header> so backdrop-blur never traps fixed positioning */}
-      {open && (
-        <div
-          aria-hidden="true"
-          onClick={closeMenu}
-          className="fixed inset-0 top-[74px] z-40 bg-ink/40 backdrop-blur-[2px] md:hidden"
-        />
+        </div>
       )}
     </>
   );
