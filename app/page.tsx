@@ -1,4 +1,5 @@
 import Hero from "@/components/sections/Hero";
+import TrustStrip from "@/components/sections/TrustStrip";
 import ServicesPreview from "@/components/sections/ServicesPreview";
 import Process from "@/components/sections/Process";
 import WhyUs from "@/components/sections/WhyUs";
@@ -11,10 +12,11 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <TrustStrip />
       <ServicesPreview />
+      <WorkPreview />
       <Process />
       <WhyUs />
-      <WorkPreview />
       <Testimonials />
       <FAQ />
       <CTASection />

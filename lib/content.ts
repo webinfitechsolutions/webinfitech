@@ -263,6 +263,14 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "lumiere-eye",
+    sector: "Healthcare",
+    title: "Lumiere Eye",
+    summary: "A polished digital presence for an eye-care brand, designed for clarity, trust, and effortless appointment booking.",
+    tags: ["Healthcare", "Website", "Brand experience"],
+    liveUrl: "https://lumiere-eye.vercel.app/",
+  },
+  {
     slug: "finance-tracker",
     sector: "Personal finance",
     title: "Finance Tracker",
@@ -279,12 +287,12 @@ export const projects: Project[] = [
     liveUrl: "https://habittflow.vercel.app/",
   },
   {
-    slug: "prompt-manager",
-    sector: "AI productivity",
-    title: "Prompt Manager",
-    summary: "A practical workspace for saving, organising, and reusing AI prompts when they matter.",
-    tags: ["AI tools", "Web app", "Productivity"],
-    liveUrl: "https://my-prompt-manager.vercel.app/",
+    slug: "oakstead-furniture",
+    sector: "E-commerce",
+    title: "Oakstead Furniture",
+    summary: "An inviting furniture storefront built to let products and materials take centre stage.",
+    tags: ["E-commerce", "Retail", "Website"],
+    liveUrl: "https://oak-stead-furniture.vercel.app/",
   },
   {
     slug: "saffron-smoke",
@@ -295,20 +303,12 @@ export const projects: Project[] = [
     liveUrl: "https://saffron-smokee.vercel.app/",
   },
   {
-    slug: "oakstead-furniture",
-    sector: "E-commerce",
-    title: "Oakstead Furniture",
-    summary: "An inviting furniture storefront built to let products and materials take centre stage.",
-    tags: ["E-commerce", "Retail", "Website"],
-    liveUrl: "https://oak-stead-furniture.vercel.app/",
-  },
-  {
-    slug: "lumiere-eye",
-    sector: "Healthcare",
-    title: "Lumiere Eye",
-    summary: "A polished digital presence for an eye-care brand, designed for clarity and trust.",
-    tags: ["Healthcare", "Website", "Brand experience"],
-    liveUrl: "https://lumiere-eye.vercel.app/",
+    slug: "prompt-manager",
+    sector: "AI productivity",
+    title: "Prompt Manager",
+    summary: "A practical workspace for saving, organising, and reusing AI prompts when they matter.",
+    tags: ["AI tools", "Web app", "Productivity"],
+    liveUrl: "https://my-prompt-manager.vercel.app/",
   },
 ];
 

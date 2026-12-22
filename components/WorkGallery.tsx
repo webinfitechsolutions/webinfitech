@@ -44,7 +44,7 @@ export default function WorkGallery({ projects }: { projects: Project[] }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(item)}
-                className={`rounded-lg border px-4 py-2 text-xs font-semibold transition-all ${
+                className={`min-h-[40px] rounded-lg border px-4 py-2 text-xs font-semibold transition-all ${
                   active
                     ? "border-transparent bg-brand-gradient text-white shadow-sm"
                     : "border-slate-200 bg-white text-slate-600 hover:border-brand-teal hover:text-brand-teal-dark"
@@ -61,17 +61,27 @@ export default function WorkGallery({ projects }: { projects: Project[] }) {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((project) => (
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {filtered.map((project, idx) => {
+          const isFeatured = project.slug === "lumiere-eye" && idx === 0;
+          return (
           <article
             key={project.slug}
             id={project.slug}
-            data-cursor="Open"
-            className="card-clean group scroll-mt-24 flex h-full flex-col overflow-hidden"
+            className={`card-clean group scroll-mt-24 flex h-full flex-col overflow-hidden ${
+              isFeatured ? "ring-2 ring-brand-teal/40" : ""
+            }`}
           >
-            <ProjectMockup slug={project.slug} title={project.title} />
+            <div className="relative">
+              {isFeatured && (
+                <span className="absolute left-3 bottom-3 z-10 inline-flex items-center rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-brand-teal-deep shadow-sm">
+                  Featured
+                </span>
+              )}
+              <ProjectMockup slug={project.slug} title={project.title} />
+            </div>
 
-            <div className="flex flex-1 flex-col p-6">
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
               <p className="flex-1 text-sm leading-relaxed text-slate-600">
                 {project.summary}
               </p>
@@ -92,7 +102,7 @@ export default function WorkGallery({ projects }: { projects: Project[] }) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-teal-dark transition-colors hover:text-brand-indigo-dark"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-semibold text-brand-teal-dark transition-colors hover:text-brand-indigo-dark"
                 >
                   Visit live site
                   <ExternalLink size={14} aria-hidden="true" />
@@ -100,7 +110,8 @@ export default function WorkGallery({ projects }: { projects: Project[] }) {
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

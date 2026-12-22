@@ -63,7 +63,7 @@ export default function FAQ() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex min-h-[56px] w-full items-center justify-between gap-4 px-4 py-4 text-left sm:px-6 sm:py-5"
                 >
                   <span className="font-display text-base font-bold text-ink sm:text-[17px]">
                     {item.question}
