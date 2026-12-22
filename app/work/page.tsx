@@ -1,68 +1,116 @@
 import type { Metadata } from "next";
-import { ExternalLink } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import WorkGallery from "@/components/WorkGallery";
 import CTASection from "@/components/sections/CTASection";
-import { projects, stats } from "@/lib/content";
+import { caseStudies, projects, stats } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Explore live websites and web applications built by Webinfitech Solutions.",
+    "Explore live websites, web applications, and engineering case studies built by Webinfitech Solutions.",
   alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {
   return (
     <>
-      <section className="bg-ink py-20 text-paper">
+      <section className="border-b border-slate-200 bg-gradient-to-b from-[#F2F9F9] to-white py-14 md:py-20">
         <div className="container-x">
           <Reveal>
-            <p className="eyebrow">Selected work</p>
-            <h1 className="mt-4 max-w-2xl font-display text-4xl leading-tight md:text-6xl">
-              Live products we've designed and built.
+            <span className="section-kicker">Portfolio &amp; Case Studies</span>
+            <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-tight text-ink md:text-5xl">
+              Live products built to perform and scale.
             </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Web apps, e-commerce storefronts, and marketing sites designed and
+              shipped by our senior team.
+            </p>
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-2 gap-6 border-t border-paper/10 pt-10 md:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label}>
-                <p className="font-display text-3xl text-teal-soft">{s.value}</p>
-                <p className="mt-1 text-xs text-paper/50">{s.label}</p>
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4">
+            {stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`rounded-xl border border-slate-200 border-t-[3px] bg-white p-5 shadow-sm ${
+                  i % 2 === 0 ? "border-t-brand-teal" : "border-t-brand-indigo"
+                }`}
+              >
+                <p className="font-display text-2xl font-extrabold text-ink tabular-nums sm:text-3xl">
+                  {s.value}
+                </p>
+                <p className="mt-1 text-xs font-medium text-slate-500">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="container-x py-20">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <Reveal key={project.slug} delay={i * 0.05}>
-              <article
-                id={project.slug}
-                className="scroll-mt-24 flex h-full flex-col rounded-2xl border border-ink/10 bg-white p-7 transition-shadow hover:shadow-xl hover:shadow-ink/5"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <p className="font-mono text-xs text-violet">{project.sector}</p>
-                  <span className="rounded-full border border-teal/20 bg-teal/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-teal-dark">Live</span>
-                </div>
-                <h2 className="mt-5 font-display text-2xl leading-snug">{project.title}</h2>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-copy">{project.summary}</p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="rounded-full bg-paper-dim px-2.5 py-1 text-[11px] text-slate-copy">{tag}</span>
-                  ))}
-                </div>
-                <a href={project.liveUrl} target="_blank" rel="noreferrer" className="mt-8 inline-flex w-fit items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-violet">
-                  View live site <ExternalLink size={15} aria-hidden="true" />
-                </a>
-              </article>
-            </Reveal>
-          ))}
+      <section className="bg-paper-dim py-16 md:py-20">
+        <div className="container-x">
+          <WorkGallery projects={projects} />
         </div>
       </section>
 
-      <CTASection />
+      <section className="bg-ink py-20 text-white md:py-24">
+        <div className="container-x">
+          <Reveal>
+            <span className="section-kicker-dark">Case Studies</span>
+            <h2 className="mt-4 max-w-2xl font-display text-3xl font-extrabold sm:text-4xl">
+              Inside a few complex client builds.
+            </h2>
+          </Reveal>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {caseStudies.map((cs, i) => (
+              <Reveal key={cs.slug} delay={i * 0.05}>
+                <article className="spot-card spot-card--dark flex h-full flex-col overflow-hidden rounded-xl border border-slate-700/80 bg-ink-soft">
+                  <div
+                    className={`h-1 w-full ${
+                      i % 2 === 0 ? "bg-brand-teal" : "bg-brand-indigo"
+                    }`}
+                  />
+                  <div className="flex flex-1 flex-col p-7">
+                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-teal-soft">
+                      {cs.client} · {cs.sector}
+                    </p>
+                    <h3 className="mt-3 font-display text-xl font-bold leading-snug text-white">
+                      {cs.title}
+                    </h3>
+
+                    <div className="mt-5 space-y-3 text-sm leading-relaxed text-slate-300 flex-1">
+                      <p>
+                        <strong className="font-semibold text-white">Challenge:</strong>{" "}
+                        {cs.challenge}
+                      </p>
+                      <p>
+                        <strong className="font-semibold text-white">Result:</strong>{" "}
+                        {cs.result}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 grid grid-cols-3 gap-3 border-t border-slate-700 pt-5">
+                      {cs.stats.map((st) => (
+                        <div key={st.label}>
+                          <p className="font-display text-lg font-extrabold text-brand-teal-bright tabular-nums">
+                            {st.value}
+                          </p>
+                          <p className="mt-0.5 text-[11px] leading-tight text-slate-400">
+                            {st.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="pt-20">
+        <CTASection />
+      </div>
     </>
   );
 }

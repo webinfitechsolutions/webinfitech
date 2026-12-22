@@ -1,100 +1,193 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
-import Terminal from "@/components/Terminal";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Code2,
+  Globe,
+  Layers,
+  ShieldCheck,
+  Smartphone,
+} from "lucide-react";
+import { projects, stats } from "@/lib/content";
 
-const proofPoints = ["Senior-led delivery", "Weekly working demos", "Support after launch"];
+const highlights = [
+  "Senior-led engineering team",
+  "Fixed scope quoted upfront",
+  "Support after launch day",
+];
+
+const iconMap = [Globe, Layers, Code2, Smartphone];
 
 export default function Hero() {
+  const quickProjects = projects.slice(0, 4);
+
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-paper">
-      <div className="pointer-events-none absolute -left-32 -top-32 h-[580px] w-[580px] rounded-full bg-violet/25 blur-[130px]" />
-      <div className="pointer-events-none absolute -right-24 top-40 h-[460px] w-[460px] rounded-full bg-teal/20 blur-[130px]" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-[min(90%,1240px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-paper/25 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(246,244,239,0.075)_1px,transparent_1px),linear-gradient(90deg,rgba(246,244,239,0.075)_1px,transparent_1px)] [background-size:42px_42px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
+    <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-[#F2F9F9] via-[#F7F6FC]/60 to-white">
+      <div
+        aria-hidden="true"
+        className="bg-subtle-dots pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,black_30%,transparent_95%)]"
+      />
 
-      <div className="container-x relative grid gap-14 py-16 md:py-24 lg:min-h-[680px] lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-28">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-paper/15 bg-paper/5 px-3.5 py-2 text-[11px] font-mono uppercase tracking-[0.16em] text-paper/75 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal shadow-[0_0_14px_#00C2A8]" />
-            Web / Software / Mobile
-          </div>
-          <h1 className="mt-7 max-w-3xl font-display text-5xl leading-[0.97] tracking-[-0.045em] sm:text-6xl md:text-7xl">
-            Make your next
-            <span className="block italic text-violet-soft">build the one</span>
-            that lasts.
-          </h1>
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-paper/70 sm:text-lg">
-            Webinfitech Solutions designs and engineers websites, custom software, and
-            mobile products for startups and teams who need something built
-            right the first time, not rebuilt six months later.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Link href="/contact" className="btn-primary bg-paper text-ink shadow-[0_14px_34px_-14px_rgba(0,194,168,0.65)] hover:bg-teal-soft">
-              Start a project
-              <ArrowUpRight size={16} />
-            </Link>
-            <Link
-              href="/work"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-paper/25 px-6 py-3 text-sm font-medium text-paper transition-colors hover:border-teal hover:bg-paper/10"
-            >
-              Explore our work
-            </Link>
-          </div>
-
-          <ul className="mt-10 flex flex-wrap gap-x-5 gap-y-3 text-xs text-paper/65 sm:gap-x-7">
-            {proofPoints.map((point) => (
-              <li key={point} className="flex items-center gap-2">
-                <Check size={14} className="text-teal-soft" aria-hidden="true" />
-                {point}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-10 flex flex-wrap gap-x-9 gap-y-5 border-t border-paper/15 pt-7 sm:gap-x-12">
-            {[
-              ["60+", "products shipped"],
-              ["4.9/5", "average client rating"],
-              ["< 4 hrs", "support response"],
-            ].map(([value, label]) => (
-              <div key={label}>
-                <p className="font-display text-2xl text-paper">{value}</p>
-                <p className="mt-1 text-xs text-paper/50">{label}</p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-[540px] lg:ml-auto lg:mr-0"
-        >
-          <div className="absolute -inset-5 rounded-[2rem] border border-paper/10 bg-paper/[0.035] backdrop-blur-sm" />
-          <div className="absolute -right-3 -top-4 hidden rounded-full border border-teal/30 bg-ink/90 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-teal-soft shadow-xl sm:flex sm:items-center sm:gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal" />
-            Live delivery
-          </div>
-          <div className="relative p-3 sm:p-5">
-            <Terminal />
-          </div>
-          <div className="relative mx-3 mb-3 flex items-center gap-3 rounded-2xl border border-paper/10 bg-ink/85 px-4 py-3.5 shadow-xl backdrop-blur-md sm:mx-5 sm:mb-5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal/10 text-teal-soft">
-              <ShieldCheck size={18} />
-            </span>
-            <div>
-              <p className="text-sm font-medium text-paper">Built to hand over cleanly</p>
-              <p className="mt-0.5 text-xs text-paper/55">Documented systems. Clear ownership. Real support.</p>
+      <div className="container-x relative pt-12 pb-14 md:pt-16 md:pb-20 lg:pt-20">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left 7 columns */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7"
+          >
+            <div className="inline-flex items-center gap-2 rounded-md border border-brand-teal/25 bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-teal-dark shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-brand-teal" aria-hidden="true" />
+              Software Development Studio · Ahmedabad
             </div>
-          </div>
-        </motion.div>
+
+            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[56px]">
+              We build reliable{" "}
+              <span className="text-brand-gradient">
+                websites, SaaS &amp; mobile apps
+              </span>{" "}
+              that grow with you.
+            </h1>
+
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Webinfitech Solutions helps startups and established businesses
+              turn ideas into fast, maintainable production software—without
+              agency bloat or mid-project handoffs.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link href="/contact" className="btn-primary px-7 py-3.5 text-[15px]">
+                Start your project
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <Link href="/work" className="btn-secondary px-7 py-3.5 text-[15px]">
+                View our work
+              </Link>
+            </div>
+
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-medium text-slate-700">
+              {highlights.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="shrink-0 text-brand-teal"
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Right 5 columns — Clean live directory card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
+          >
+            <div className="spot-card overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card-hover">
+              {/* Top logo color bar */}
+              <div className="h-1.5 w-full bg-brand-rule" aria-hidden="true" />
+
+              <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+                <div>
+                  <h2 className="font-display text-base font-bold text-ink">
+                    Recent Live Launches
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    Click any product to inspect live
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-brand-teal-soft px-2.5 py-1 text-[11px] font-semibold text-brand-teal-dark">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" />
+                  Online
+                </span>
+              </div>
+
+              <ul className="divide-y divide-slate-100">
+                {quickProjects.map((project, idx) => {
+                  const Icon = iconMap[idx % iconMap.length];
+                  const isTeal = idx % 2 === 0;
+                  return (
+                    <li key={project.slug}>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        data-cursor="Open"
+                        className="group flex items-center gap-3.5 px-6 py-4 transition-colors hover:bg-slate-50"
+                      >
+                        <span
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
+                            isTeal
+                              ? "bg-brand-teal-soft text-brand-teal-dark"
+                              : "bg-brand-indigo-soft text-brand-indigo-dark"
+                          }`}
+                        >
+                          <Icon size={18} aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-semibold text-ink transition-colors group-hover:text-brand-teal-dark">
+                            {project.title}
+                          </p>
+                          <p className="truncate text-xs text-slate-500">
+                            {project.sector} · {project.liveUrl.replace("https://", "").replace("/", "")}
+                          </p>
+                        </div>
+                        <ArrowUpRight
+                          size={16}
+                          className="shrink-0 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-indigo"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-6 py-3.5 text-xs">
+                <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
+                  <ShieldCheck size={14} className="text-brand-indigo" aria-hidden="true" />
+                  Production-tested codebases
+                </span>
+                <Link
+                  href="/work"
+                  className="font-semibold text-brand-indigo-dark hover:text-brand-teal-dark"
+                >
+                  All 6 sites →
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Crisp 4-column stats bar */}
+        <div className="mt-12 grid grid-cols-2 divide-x divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card md:mt-16 md:grid-cols-4 md:divide-y-0">
+          {stats.map((item, i) => (
+            <div key={item.label} className="px-6 py-5 sm:px-7">
+              <div className="flex items-center gap-2">
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    i % 2 === 0 ? "bg-brand-teal" : "bg-brand-indigo"
+                  }`}
+                  aria-hidden="true"
+                />
+                <p className="font-display text-2xl font-extrabold text-ink tabular-nums sm:text-3xl">
+                  {item.value}
+                </p>
+              </div>
+              <p className="mt-1 text-xs font-medium text-slate-500 sm:text-[13px]">
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

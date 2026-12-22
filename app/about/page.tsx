@@ -12,100 +12,167 @@ export const metadata: Metadata = {
 
 const values = [
   {
+    index: "01",
     title: "Senior by default",
-    body: "Every project is led by an engineer with real production experience — not a junior learning on your budget.",
+    body: "Every project is led by an engineer with real production experience—never handed off to someone learning on your budget.",
   },
   {
+    index: "02",
     title: "Scope before code",
-    body: "We write down what we're building and what it costs before a single line ships. No scope creep by accident.",
+    body: "We write down what we're building and what it costs before a single line ships. No quiet scope creep or surprise invoices.",
   },
   {
-    title: "Boring where it counts",
-    body: "We reach for well-understood, well-supported technology for anything load-bearing. Novelty is for features, not foundations.",
+    index: "03",
+    title: "Proven where it counts",
+    body: "We reach for reliable, well-supported technology for anything load-bearing. Novelty belongs in product value, not infrastructure risk.",
   },
   {
-    title: "Documentation isn't optional",
-    body: "Every handover includes docs a new developer could actually pick up — because eventually, someone else will.",
+    index: "04",
+    title: "Documentation included",
+    body: "Every handover includes docs a future developer can actually pick up—because software always outlives its first sprint.",
   },
 ];
 
 const team = [
-  { initials: "AR", name: "Aarav Rao", role: "Founder & full-stack engineer" },
-  { initials: "SM", name: "Sanya Mehta", role: "Product designer" },
-  { initials: "DK", name: "Dev Kapoor", role: "Backend & DevOps" },
-  { initials: "NP", name: "Neha Patel", role: "Mobile engineer" },
+  { initials: "AR", name: "Aarav Rao", role: "Founder & Full-Stack Engineer", focus: "Architecture · SaaS", tone: "bg-brand-teal" },
+  { initials: "SM", name: "Sanya Mehta", role: "Product Designer", focus: "UI/UX · Design Systems", tone: "bg-brand-indigo" },
+  { initials: "DK", name: "Dev Kapoor", role: "Backend & DevOps", focus: "APIs · Cloud", tone: "bg-ink" },
+  { initials: "NP", name: "Neha Patel", role: "Mobile Engineer", focus: "iOS · Android", tone: "bg-brand-teal-dark" },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <section className="bg-ink py-20 text-paper">
+      <section className="border-b border-slate-200 bg-gradient-to-b from-[#F2F9F9] to-white py-14 md:py-20">
         <div className="container-x">
           <Reveal>
-            <p className="eyebrow">About Webinfitech Solutions</p>
-            <h1 className="mt-4 max-w-2xl font-display text-4xl leading-tight md:text-6xl">
+            <span className="section-kicker">About Webinfitech Solutions</span>
+            <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-tight text-ink md:text-5xl">
               A small team that treats your product like our own.
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-paper/70">
-              Webinfitech Solutions started with a simple complaint: too many software
-              projects get handed to whoever's free, not whoever's right. We
-              built a studio around the opposite idea.
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              We started with a simple frustration: too many software projects
+              get handed to whoever happens to be free, not whoever is right.
+              We built a studio around the opposite standard.
             </p>
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-2 gap-6 border-t border-paper/10 pt-10 md:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label}>
-                <p className="font-display text-3xl text-teal-soft">{s.value}</p>
-                <p className="mt-1 text-xs text-paper/50">{s.label}</p>
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4">
+            {stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`rounded-xl border border-slate-200 border-t-[3px] bg-white p-5 shadow-sm ${
+                  i % 2 === 0 ? "border-t-brand-teal" : "border-t-brand-indigo"
+                }`}
+              >
+                <p className="font-display text-2xl font-extrabold text-ink tabular-nums sm:text-3xl">
+                  {s.value}
+                </p>
+                <p className="mt-1 text-xs font-medium text-slate-500">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="container-x py-20">
-        <Reveal>
-          <p className="eyebrow">Our story</p>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl leading-tight md:text-4xl">
-            Built by engineers who got tired of rebuilding other people's shortcuts.
-          </h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <div className="mt-8 max-w-2xl space-y-5 leading-relaxed text-slate-copy">
-            <p>
-              Before Webinfitech Solutions, our founding team spent years on the other
-              side of the table — inheriting half-finished platforms, patching
-              security holes left by rushed launches, and explaining to
-              founders why "quick and cheap" had quietly cost them a year.
-            </p>
-            <p>
-              So we built the studio we wished we'd hired in the first place:
-              senior engineers who stay on a project start to finish, honest
-              scoping before a contract is signed, and support that continues
-              after the invoice is paid. It's a slower way to grow an agency.
-              It's also the only way we're willing to build software.
-            </p>
-          </div>
-        </Reveal>
-      </section>
-
-      <section className="bg-paper-dim py-20">
-        <div className="container-x">
-          <Reveal>
-            <p className="eyebrow">What we hold onto</p>
-            <h2 className="mt-3 max-w-xl font-display text-3xl leading-tight md:text-4xl">
-              Values that shape how we scope, build, and ship.
+      <section className="bg-paper-dim py-16 md:py-20">
+        <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="lg:col-span-5">
+            <span className="section-kicker-indigo">Our Story</span>
+            <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight text-ink">
+              Built by engineers tired of rebuilding other people&apos;s shortcuts.
             </h2>
           </Reveal>
+          <Reveal delay={0.06} className="lg:col-span-7">
+            <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-7 text-[15px] leading-relaxed text-slate-600 shadow-card sm:p-9">
+              <p>
+                Before Webinfitech Solutions, our team spent years on the other
+                side of the table—inheriting rushed platforms, patching security
+                gaps left after launch, and helping founders untangle why
+                &ldquo;quick and cheap&rdquo; had quietly cost them a year.
+              </p>
+              <p>
+                So we built the studio we wished we could have hired: senior
+                engineers who stay on a project start to finish, candid scoping
+                before a contract is signed, and steady support long after the
+                launch announcement. It&apos;s a calmer way to build software—and
+                the only way we&apos;re willing to ship it.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 md:py-20">
+        <div className="container-x">
+          <Reveal>
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="section-kicker">Our Values</span>
+              <h2 className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl">
+                Principles that shape every build.
+              </h2>
+            </div>
+          </Reveal>
+
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {values.map((v, i) => (
-              <Reveal key={v.title} delay={i * 0.06}>
-                <div className="rounded-2xl border border-ink/10 bg-white p-7">
-                  <h3 className="font-display text-xl">{v.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-copy">
-                    {v.body}
+            {values.map((v, i) => {
+              const isTeal = i % 2 === 0;
+              return (
+                <Reveal key={v.title} delay={i * 0.04}>
+                  <div
+                    className={`card-clean border-t-[3px] p-7 sm:p-8 ${
+                      isTeal ? "border-t-brand-teal" : "border-t-brand-indigo"
+                    }`}
+                  >
+                    <span
+                      className={`inline-flex rounded-md px-2.5 py-1 font-mono text-xs font-bold ${
+                        isTeal
+                          ? "bg-brand-teal-soft text-brand-teal-dark"
+                          : "bg-brand-indigo-soft text-brand-indigo-dark"
+                      }`}
+                    >
+                      {v.index}
+                    </span>
+                    <h3 className="mt-4 font-display text-xl font-bold text-ink">
+                      {v.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {v.body}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-slate-200 bg-paper-dim py-16 md:py-20">
+        <div className="container-x">
+          <Reveal>
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="section-kicker-indigo">Our Team</span>
+              <h2 className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl">
+                The people you&apos;ll actually work with.
+              </h2>
+            </div>
+          </Reveal>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {team.map((member, i) => (
+              <Reveal key={member.name} delay={i * 0.04}>
+                <div className="card-clean flex h-full flex-col items-center p-7 text-center">
+                  <div
+                    className={`flex h-16 w-16 items-center justify-center rounded-full font-display text-xl font-bold text-white shadow-sm ${member.tone}`}
+                  >
+                    {member.initials}
+                  </div>
+                  <p className="mt-5 font-display text-lg font-bold text-ink">
+                    {member.name}
                   </p>
+                  <p className="mt-1 text-sm text-slate-600">{member.role}</p>
+                  <span className="mt-4 rounded-md bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-600">
+                    {member.focus}
+                  </span>
                 </div>
               </Reveal>
             ))}
@@ -113,29 +180,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="container-x py-20">
-        <Reveal>
-          <p className="eyebrow">The team</p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl leading-tight md:text-4xl">
-            The people you'll actually work with.
-          </h2>
-        </Reveal>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {team.map((member, i) => (
-            <Reveal key={member.name} delay={i * 0.06}>
-              <div className="rounded-2xl border border-ink/10 bg-white p-7 text-center">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-violet to-teal font-display text-lg text-paper">
-                  {member.initials}
-                </div>
-                <p className="mt-4 font-display text-lg">{member.name}</p>
-                <p className="mt-1 text-xs text-slate-copy">{member.role}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <CTASection />
+      <div className="pt-20">
+        <CTASection />
+      </div>
     </>
   );
 }

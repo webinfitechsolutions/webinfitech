@@ -6,7 +6,7 @@ type LogoProps = {
 export default function Logo({ variant = "dark", className = "" }: LogoProps) {
   return (
     <span
-      className={`brand-logo brand-logo--${variant} ${className}`}
+      className={`brand-logo ${variant === "light" ? "brand-logo--light" : ""} ${className}`}
       role="img"
       aria-label="Webinfitech Solutions"
     >

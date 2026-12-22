@@ -1,20 +1,20 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="container-x flex min-h-[70vh] flex-col items-center justify-center text-center py-20">
-      <p className="eyebrow">404</p>
-      <h1 className="mt-4 font-display text-4xl md:text-6xl">
-        This page didn't ship.
+    <section className="container-x flex min-h-[68vh] flex-col items-center justify-center py-20 text-center">
+      <span className="section-kicker-indigo">Error 404</span>
+      <h1 className="mt-4 font-display text-4xl font-extrabold text-ink md:text-5xl">
+        Page not found
       </h1>
-      <p className="mt-4 max-w-sm text-slate-copy">
-        The page you're looking for doesn't exist or has moved. Let's get you
-        back on track.
+      <p className="mt-3 max-w-md text-base text-slate-600">
+        The link you followed doesn&apos;t exist or may have moved. Head back to
+        the homepage to continue exploring.
       </p>
-      <Link href="/" className="btn-primary mt-8">
-        Back to home
-        <ArrowUpRight size={16} />
+      <Link href="/" className="btn-primary mt-8 px-7 py-3.5">
+        Back to homepage
+        <ArrowRight size={16} aria-hidden="true" />
       </Link>
     </section>
   );

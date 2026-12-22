@@ -9,15 +9,17 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <section className="container-x max-w-3xl py-20 md:py-28">
-      <p className="eyebrow">Legal</p>
-      <h1 className="mt-4 font-display text-4xl">Privacy policy</h1>
-      <p className="mt-3 text-sm text-slate-copy">Last updated: August 2026</p>
+    <section className="container-x max-w-3xl py-16 md:py-20">
+      <span className="section-kicker">Legal</span>
+      <h1 className="mt-4 font-display text-4xl font-extrabold text-ink">
+        Privacy policy
+      </h1>
+      <p className="mt-2 text-sm text-slate-500">Last updated: August 2026</p>
 
-      <div className="prose-content mt-10 space-y-8 text-sm leading-relaxed text-slate-copy">
+      <div className="mt-8 space-y-6 rounded-xl border border-slate-200 bg-white p-7 text-[15px] leading-relaxed text-slate-600 shadow-card sm:p-10">
         <div>
-          <h2 className="font-display text-xl text-ink">Information we collect</h2>
-          <p className="mt-3">
+          <h2 className="font-display text-lg font-bold text-ink">Information we collect</h2>
+          <p className="mt-2">
             When you submit our contact form, we collect the name, email
             address, company, and project details you provide. We do not
             collect this information through any other means on the site
@@ -25,37 +27,37 @@ export default function PrivacyPage() {
           </p>
         </div>
         <div>
-          <h2 className="font-display text-xl text-ink">How we use it</h2>
-          <p className="mt-3">
+          <h2 className="font-display text-lg font-bold text-ink">How we use it</h2>
+          <p className="mt-2">
             We use the information you submit solely to respond to your
             enquiry and, if you engage us, to deliver the agreed work. We do
             not sell or rent your information to third parties.
           </p>
         </div>
         <div>
-          <h2 className="font-display text-xl text-ink">Data retention</h2>
-          <p className="mt-3">
+          <h2 className="font-display text-lg font-bold text-ink">Data retention</h2>
+          <p className="mt-2">
             Contact form submissions are retained only as long as needed to
             respond to your enquiry or fulfil a signed engagement, after
             which they are deleted on request.
           </p>
         </div>
         <div>
-          <h2 className="font-display text-xl text-ink">Your rights</h2>
-          <p className="mt-3">
+          <h2 className="font-display text-lg font-bold text-ink">Your rights</h2>
+          <p className="mt-2">
             You can request a copy of the information we hold about you, or
             ask us to delete it, at any time by emailing{" "}
-            <a href={`mailto:${site.email}`} className="text-ink underline">
+            <a href={`mailto:${site.email}`} className="font-semibold text-brand-teal-dark hover:underline">
               {site.email}
             </a>
             .
           </p>
         </div>
         <div>
-          <h2 className="font-display text-xl text-ink">Contact</h2>
-          <p className="mt-3">
+          <h2 className="font-display text-lg font-bold text-ink">Contact</h2>
+          <p className="mt-2">
             Questions about this policy can be sent to{" "}
-            <a href={`mailto:${site.email}`} className="text-ink underline">
+            <a href={`mailto:${site.email}`} className="font-semibold text-brand-teal-dark hover:underline">
               {site.email}
             </a>
             .

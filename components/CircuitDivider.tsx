@@ -3,37 +3,45 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
-export default function CircuitDivider({ className = "" }: { className?: string }) {
-  const ref = useRef<SVGSVGElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+export default function CircuitDivider({
+  className = "",
+  tone = "light",
+}: {
+  className?: string;
+  tone?: "light" | "dark";
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+
+  const lineColor = tone === "dark" ? "bg-paper/15" : "bg-ink/10";
+  const nodeLeft = tone === "dark" ? "bg-teal-soft" : "bg-teal";
+  const nodeRight = tone === "dark" ? "bg-violet-soft" : "bg-violet";
 
   return (
-    <svg
+    <div
       ref={ref}
-      viewBox="0 0 1200 60"
-      className={`h-10 w-full ${className}`}
-      preserveAspectRatio="none"
       aria-hidden="true"
+      className={`flex items-center gap-0 ${className}`}
     >
-      <defs>
-        <linearGradient id="divider-grad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#6C5CE7" />
-          <stop offset="1" stopColor="#00C2A8" />
-        </linearGradient>
-      </defs>
-      <motion.path
-        d="M0 30 L360 30 L400 10 L440 50 L480 30 L1200 30"
-        fill="none"
-        stroke="url(#divider-grad)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={inView ? { pathLength: 1, opacity: 1 } : {}}
-        transition={{ duration: 1.4, ease: "easeInOut" }}
+      <span
+        className={`h-2 w-2 shrink-0 rounded-full transition-transform duration-500 ${nodeLeft} ${
+          inView ? "scale-100" : "scale-0"
+        }`}
       />
-      <circle cx="400" cy="10" r="3" fill="#6C5CE7" />
-      <circle cx="440" cy="50" r="3" fill="#00C2A8" />
-    </svg>
+      <div className={`relative h-px flex-1 overflow-hidden ${lineColor}`}>
+        <motion.span
+          className="absolute inset-0 bg-brand-rule"
+          initial={{ scaleX: 0 }}
+          animate={inView ? { scaleX: 1 } : {}}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformOrigin: "left" }}
+        />
+      </div>
+      <span
+        className={`h-2 w-2 shrink-0 rounded-full transition-transform delay-300 duration-500 ${nodeRight} ${
+          inView ? "scale-100" : "scale-0"
+        }`}
+      />
+    </div>
   );
 }

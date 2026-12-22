@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import { nav } from "@/lib/content";
 
@@ -13,9 +13,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 10);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -23,76 +23,113 @@ export default function Navbar() {
     setOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-paper/90 backdrop-blur-md border-b border-ink/10" : "bg-transparent"
+      className={`sticky top-0 z-50 border-b transition-all duration-200 ${
+        scrolled
+          ? "border-slate-200 bg-white/95 shadow-[0_2px_16px_-6px_rgba(15,23,42,0.08)] backdrop-blur-md"
+          : "border-slate-100 bg-white"
       }`}
     >
-      <nav className="container-x flex h-16 items-center justify-between md:h-20" aria-label="Primary">
-        <Link href="/" className="shrink-0" aria-label="Webinfitech Solutions home">
-          <Logo className="w-[122px] sm:w-[138px] md:w-[174px]" />
-        </Link>
-
-        <ul className="hidden items-center gap-8 md:flex">
-          {nav.map((item) => {
-            const active = item.href !== "/" && item.href !== "/#process" && pathname.startsWith(item.href);
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={`link-underline pb-1 text-sm font-medium transition-colors ${
-                    active ? "text-ink" : "text-ink/70 hover:text-ink"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-
+      <nav
+        className="container-x flex h-[74px] items-center justify-between gap-6"
+        aria-label="Primary"
+      >
         <Link
-          href="/contact"
-          className="btn-primary shrink-0 whitespace-nowrap px-3 py-2 text-[11px] leading-none md:px-6 md:py-3 md:text-sm"
+          href="/"
+          className="shrink-0 transition-opacity hover:opacity-85"
+          aria-label="Webinfitech Solutions home"
         >
-          Start a project
-          <ArrowUpRight className="size-3 md:size-4" />
+          <Logo className="w-[144px] sm:w-[158px]" />
         </Link>
 
-        <div className="flex items-center md:hidden">
-          <button
-            type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/15"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
+        <div className="hidden items-center gap-8 md:flex">
+          <ul className="flex items-center gap-7">
+            {nav.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : item.href !== "/#process" && pathname.startsWith(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`relative py-2 text-[14px] font-medium transition-colors ${
+                      active
+                        ? "text-brand-teal-dark"
+                        : "text-slate-600 hover:text-ink"
+                    }`}
+                  >
+                    {item.label}
+                    <span
+                      className={`absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-brand-rule transition-transform duration-200 origin-left ${
+                        active ? "scale-x-100" : "scale-x-0"
+                      }`}
+                    />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <Link
+            href="/contact"
+            className="btn-primary shrink-0 px-5 py-2.5 text-[13.5px]"
           >
-            {open ? <X size={19} /> : <Menu size={19} />}
-          </button>
+            Get a quote
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
+
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-ink transition-colors hover:border-brand-teal hover:text-brand-teal-dark md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X size={19} /> : <Menu size={19} />}
+        </button>
       </nav>
 
       {open && (
-        <div className="border-t border-ink/10 bg-paper md:hidden">
-          <ul className="container-x flex flex-col gap-1 py-4">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="block rounded-lg px-2 py-3 text-base font-medium text-ink hover:bg-ink/5"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li className="pt-3">
+        <div className="border-t border-slate-200 bg-white md:hidden">
+          <div className="container-x py-4">
+            <ul className="divide-y divide-slate-100">
+              {nav.map((item) => {
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : item.href !== "/#process" && pathname.startsWith(item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className={`flex items-center justify-between py-3.5 text-[15px] font-semibold transition-colors ${
+                        active ? "text-brand-teal-dark" : "text-ink hover:text-brand-teal-dark"
+                      }`}
+                    >
+                      {item.label}
+                      <ArrowRight size={15} className="text-slate-400" aria-hidden="true" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-4 pb-2">
               <Link href="/contact" className="btn-primary w-full py-3">
-                Start a project
-                <ArrowUpRight size={15} />
+                Get a quote
+                <ArrowRight size={15} aria-hidden="true" />
               </Link>
-            </li>
-          </ul>
+            </div>
+          </div>
         </div>
       )}
     </header>

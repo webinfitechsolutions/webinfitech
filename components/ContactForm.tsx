@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { ArrowUpRight, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 
 type FormState = {
   name: string;
@@ -21,19 +22,41 @@ const initialState: FormState = {
 
 const budgetOptions = [
   "Not sure yet",
-  "Under ₹1,50,000",
-  "₹1,50,000 – ₹5,00,000",
-  "₹5,00,000 – ₹15,00,000",
-  "₹15,00,000+",
+  "Under ₹1.5L",
+  "₹1.5L – ₹5L",
+  "₹5L – ₹15L",
+  "₹15L+",
 ];
 
 type Status = "idle" | "submitting" | "success" | "error";
 
 export default function ContactForm() {
+  const searchParams = useSearchParams();
   const [form, setForm] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState("");
+  const [prefilled, setPrefilled] = useState(false);
+
+  useEffect(() => {
+    const project = searchParams.get("project");
+    const stage = searchParams.get("stage");
+    const timeline = searchParams.get("timeline");
+
+    if (!prefilled && (project || stage || timeline)) {
+      const lines: string[] = [];
+      if (project) lines.push(`Looking to build: ${project}`);
+      if (stage) lines.push(`Current stage: ${stage}`);
+      if (timeline) lines.push(`Target timeline: ${timeline}`);
+      lines.push("\nAdditional details: ");
+
+      setForm((prev) => ({
+        ...prev,
+        message: prev.message || lines.join("\n"),
+      }));
+      setPrefilled(true);
+    }
+  }, [searchParams, prefilled]);
 
   function validate(): boolean {
     const next: Partial<Record<keyof FormState, string>> = {};
@@ -83,16 +106,21 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-teal/30 bg-teal/5 p-8 text-center">
-        <CheckCircle2 className="mx-auto text-teal-dark" size={36} />
-        <p className="mt-4 font-display text-xl text-ink">Message sent</p>
-        <p className="mt-2 text-sm text-slate-copy">
-          Thanks for reaching out — we typically reply within one working day.
+      <div className="rounded-xl border border-brand-teal/30 bg-brand-teal-soft p-10 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-teal text-white">
+          <CheckCircle2 size={24} />
+        </div>
+        <p className="mt-5 font-display text-2xl font-bold text-ink">
+          Message received
+        </p>
+        <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-600">
+          Thanks for reaching out—we&apos;ll read through your brief and reply
+          within one working day.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="btn-secondary mt-6"
+          className="btn-secondary mt-7"
         >
           Send another message
         </button>
@@ -104,119 +132,137 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="text-sm font-medium text-ink">
-            Name
+          <label htmlFor="name" className="text-sm font-semibold text-ink">
+            Full name
           </label>
           <input
             id="name"
             type="text"
+            placeholder="Your full name"
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
-            className="mt-2 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-violet"
+            className="field-input"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "name-error" : undefined}
           />
           {errors.name && (
-            <p id="name-error" className="mt-1.5 text-xs text-red-600">
+            <p id="name-error" className="mt-1.5 text-xs font-medium text-red-600">
               {errors.name}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="email" className="text-sm font-medium text-ink">
-            Email
+          <label htmlFor="email" className="text-sm font-semibold text-ink">
+            Work email
           </label>
           <input
             id="email"
             type="email"
+            placeholder="you@company.com"
             value={form.email}
             onChange={(e) => update("email", e.target.value)}
-            className="mt-2 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-violet"
+            className="field-input"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "email-error" : undefined}
           />
           {errors.email && (
-            <p id="email-error" className="mt-1.5 text-xs text-red-600">
+            <p id="email-error" className="mt-1.5 text-xs font-medium text-red-600">
               {errors.email}
             </p>
           )}
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="company" className="text-sm font-medium text-ink">
-            Company <span className="text-slate-copy/50">(optional)</span>
-          </label>
-          <input
-            id="company"
-            type="text"
-            value={form.company}
-            onChange={(e) => update("company", e.target.value)}
-            className="mt-2 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-violet"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="budget" className="text-sm font-medium text-ink">
-            Estimated budget
-          </label>
-          <select
-            id="budget"
-            value={form.budget}
-            onChange={(e) => update("budget", e.target.value)}
-            className="mt-2 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-violet"
-          >
-            {budgetOptions.map((b) => (
-              <option key={b} value={b}>
-                {b}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div>
+        <label htmlFor="company" className="text-sm font-semibold text-ink">
+          Company <span className="font-normal text-slate-400">(optional)</span>
+        </label>
+        <input
+          id="company"
+          type="text"
+          placeholder="Startup, brand, or organisation"
+          value={form.company}
+          onChange={(e) => update("company", e.target.value)}
+          className="field-input"
+        />
       </div>
 
+      <fieldset>
+        <legend className="text-sm font-semibold text-ink">
+          Estimated budget
+        </legend>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {budgetOptions.map((option) => {
+            const selected = form.budget === option;
+            return (
+              <button
+                key={option}
+                type="button"
+                onClick={() => update("budget", option)}
+                className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all ${
+                  selected
+                    ? "border-transparent bg-brand-gradient text-white shadow-sm"
+                    : "border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-teal hover:bg-brand-teal-soft hover:text-brand-teal-deep"
+                }`}
+              >
+                {option}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
       <div>
-        <label htmlFor="message" className="text-sm font-medium text-ink">
-          Tell us about your project
+        <label htmlFor="message" className="text-sm font-semibold text-ink">
+          Project details
         </label>
         <textarea
           id="message"
           rows={5}
+          placeholder="Tell us what you're building, your timeline, and any links worth seeing."
           value={form.message}
           onChange={(e) => update("message", e.target.value)}
-          className="mt-2 w-full resize-none rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-violet"
+          className="field-input resize-y"
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
         />
         {errors.message && (
-          <p id="message-error" className="mt-1.5 text-xs text-red-600">
+          <p id="message-error" className="mt-1.5 text-xs font-medium text-red-600">
             {errors.message}
           </p>
         )}
       </div>
 
       {status === "error" && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           <AlertCircle size={16} className="mt-0.5 shrink-0" />
-          {serverError}
+          <span>{serverError}</span>
         </div>
       )}
 
-      <button type="submit" disabled={status === "submitting"} className="btn-primary w-full sm:w-auto">
-        {status === "submitting" ? (
-          <>
-            <Loader2 size={16} className="animate-spin" />
-            Sending...
-          </>
-        ) : (
-          <>
-            Send message
-            <ArrowUpRight size={16} />
-          </>
-        )}
-      </button>
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-slate-500">
+          No obligation. We usually respond within 4 hours.
+        </p>
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="btn-primary w-full px-7 py-3.5 sm:w-auto"
+        >
+          {status === "submitting" ? (
+            <>
+              <Loader2 size={16} className="animate-spin" />
+              Sending...
+            </>
+          ) : (
+            <>
+              Send message
+              <ArrowRight size={16} aria-hidden="true" />
+            </>
+          )}
+        </button>
+      </div>
     </form>
   );
 }

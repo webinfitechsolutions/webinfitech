@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight, Check, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Suspense } from "react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import { site } from "@/lib/content";
@@ -13,87 +14,111 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="container-x py-20 md:py-28">
-      <div className="grid gap-14 md:grid-cols-[1fr_1.2fr]">
-        <Reveal>
-          <p className="eyebrow">Contact</p>
-          <h1 className="mt-4 font-display text-4xl leading-tight md:text-5xl">
-            Let's talk about what you're building.
-          </h1>
-          <p className="mt-5 max-w-sm text-slate-copy">
-            Fill in a few details and we'll come back with next steps — no
-            sales call required to get a first answer.
-          </p>
+    <section className="border-b border-slate-200 bg-gradient-to-b from-[#F2F9F9] via-white to-paper-dim py-14 md:py-20">
+      <div className="container-x">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:col-span-5">
+            <span className="section-kicker">Contact Us</span>
+            <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight text-ink md:text-5xl">
+              Let&apos;s talk about your project.
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Share a few details and we&apos;ll come back with a clear next
+              step—no sales gauntlet required to get a straight answer.
+            </p>
 
-          <ul className="mt-10 space-y-5">
-            <li className="flex items-start gap-3">
-              <Mail size={18} className="mt-0.5 text-violet" />
-              <div>
-                <p className="text-sm font-medium text-ink">Email</p>
-                <a href={`mailto:${site.email}`} className="text-sm text-slate-copy hover:text-ink">
-                  {site.email}
-                </a>
-              </div>
-            </li>
-            <li className="flex items-start gap-3">
-              <Phone size={18} className="mt-0.5 text-violet" />
-              <div>
-                <p className="text-sm font-medium text-ink">Phone</p>
-                <a
-                  href={`tel:${site.phone.replace(/\s/g, "")}`}
-                  className="text-sm text-slate-copy hover:text-ink"
-                >
-                  {site.phone}
-                </a>
-              </div>
-            </li>
-            <li className="flex items-start gap-3">
-              <MapPin size={18} className="mt-0.5 text-violet" />
-              <div>
-                <p className="text-sm font-medium text-ink">Studio</p>
-                <p className="text-sm text-slate-copy">{site.location}</p>
-              </div>
-            </li>
-            <li className="flex items-start gap-3">
-              <Clock size={18} className="mt-0.5 text-violet" />
-              <div>
-                <p className="text-sm font-medium text-ink">Response time</p>
-                <p className="text-sm text-slate-copy">Under 4 hours, most working days</p>
-              </div>
-            </li>
-          </ul>
-
-          <div className="mt-10 rounded-2xl border border-violet/20 bg-violet/5 p-6">
-            <p className="eyebrow">What happens next</p>
-            <ol className="mt-5 space-y-4">
+            <div className="mt-8 space-y-3">
               {[
-                ["01", "15-minute discovery call", "We learn about your goals, users, and constraints."],
-                ["02", "Scope & estimate", "You receive a clear recommendation, timeline, and price."],
-                ["03", "Kickoff", "Once approved, we set the plan and get the project moving."],
-              ].map(([number, title, description], index) => (
-                <li key={number} className="flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet text-[10px] font-mono text-white">
-                    {number}
+                { Icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}`, teal: true },
+                { Icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}`, teal: false },
+                { Icon: MapPin, label: "Location", value: site.location, teal: true },
+                { Icon: Clock, label: "Response Time", value: "Under 4 hours, most working days", teal: false },
+              ].map(({ Icon, label, value, href, teal }) => (
+                <div
+                  key={label}
+                  className="flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+                >
+                  <span
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
+                      teal
+                        ? "bg-brand-teal-soft text-brand-teal-dark"
+                        : "bg-brand-indigo-soft text-brand-indigo-dark"
+                    }`}
+                  >
+                    <Icon size={18} aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-ink">{title}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-copy">{description}</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                      {label}
+                    </p>
+                    {href ? (
+                      <a
+                        href={href}
+                        className="text-sm font-semibold text-ink transition-colors hover:text-brand-teal-dark"
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="text-sm font-semibold text-ink">{value}</p>
+                    )}
                   </div>
-                  {index < 2 && <ArrowRight className="ml-auto mt-1 hidden text-violet/50 md:block" size={15} />}
-                </li>
+                </div>
               ))}
-            </ol>
-            <p className="mt-5 flex items-center gap-2 text-xs text-slate-copy">
-              <Check size={14} className="text-teal-dark" /> No obligation and no hard sell.
-            </p>
-          </div>
-        </Reveal>
+            </div>
 
-        <Reveal delay={0.1}>
-          <div className="rounded-2xl border border-ink/10 bg-white p-7 md:p-10">
-            <ContactForm />
-          </div>
-        </Reveal>
+            <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <p className="text-xs font-bold uppercase tracking-[0.08em] text-brand-indigo-dark">
+                What happens next
+              </p>
+              <ol className="mt-4 space-y-3">
+                {[
+                  ["01", "Brief review", "A senior engineer reads your message directly."],
+                  ["02", "15-min call", "We align on goals, timeline, and constraints."],
+                  ["03", "Fixed quote", "Clear deliverables and schedule before kickoff."],
+                ].map(([num, title, desc], idx) => (
+                  <li key={num} className="flex items-start gap-3">
+                    <span
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-bold text-white ${
+                        idx % 2 === 0 ? "bg-brand-teal" : "bg-brand-indigo"
+                      }`}
+                    >
+                      {num}
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold text-ink">{title}</p>
+                      <p className="text-xs text-slate-500">{desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.06} className="lg:col-span-7">
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card-hover">
+              <div className="h-1.5 w-full bg-brand-rule" aria-hidden="true" />
+              <div className="p-6 sm:p-9 lg:p-10">
+                <h2 className="font-display text-2xl font-bold text-ink">
+                  Send us a message
+                </h2>
+                <p className="mt-1 text-sm text-slate-500">
+                  Fill out the form below and we&apos;ll get back to you shortly.
+                </p>
+                <div className="mt-6">
+                  <Suspense
+                    fallback={
+                      <div className="py-12 text-center text-sm text-slate-400">
+                        Loading form...
+                      </div>
+                    }
+                  >
+                    <ContactForm />
+                  </Suspense>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

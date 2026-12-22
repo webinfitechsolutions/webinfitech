@@ -3,6 +3,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProjectChat from "@/components/ProjectChat";
+import CustomCursor from "@/components/CustomCursor";
+import ScrollProgress from "@/components/ScrollProgress";
 import { site } from "@/lib/content";
 
 const DEFAULT_TITLE = `${site.name} | Software Company in Ahmedabad`;
@@ -31,9 +33,6 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   verification: {
-    // Paste the content value from Google Search Console
-    // (Settings → Ownership verification → HTML tag) here once you add
-    // the property for webinfitechsolutions.com.
     google: "",
   },
   openGraph: {
@@ -86,10 +85,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
+        <ScrollProgress />
+        <CustomCursor />
         <Navbar />
         <main id="main-content">{children}</main>
         <Footer />
